@@ -23,43 +23,125 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="auth-page">
-      <div className="auth-card">
-        <p className="eyebrow">С возвращением</p>
-        <h1>Вход</h1>
+    <main className="page" style={{ paddingTop: "20px" }}>
+      
+      {/* ЗАГОЛОВОК "ВХОД" В СТИЛЕ КОРЗИНЫ */}
+      <div style={{ 
+        maxWidth: "1200px", 
+        margin: "0 auto 30px auto", 
+        textAlign: "center" 
+      }}>
+        <h1 
+          style={{ 
+            color: "#211d27", 
+            textShadow: `
+              -4px -4px 0 #ffffff,  
+               4px -4px 0 #ffffff,
+              -4px  4px 0 #ffffff,
+               4px  4px 0 #ffffff,
+              -4px  0px 0 #ffffff,
+               4px  0px 0 #ffffff,
+               0px -4px 0 #ffffff,
+               0px  4px 0 #ffffff,
+               0px  0px 20px rgba(255, 255, 255, 1),
+               0px  0px 40px rgba(255, 255, 255, 1)
+            `,
+            fontSize: "52px", 
+            margin: 0,
+            fontFamily: "'Lilita One', cursive"
+          }}
+        >
+          Вход
+        </h1>
+      </div>
 
-        <form className="auth-form" onSubmit={handleSubmit}>
-          <label>
-            Email
+      {/* БЕЛАЯ КАРТОЧКА С ФОРМОЙ */}
+      <div style={{ 
+        maxWidth: "450px", 
+        margin: "0 auto", 
+        background: "#ffffff", 
+        borderRadius: "16px", 
+        border: "1px solid #e0d4f5", 
+        padding: "40px 30px" 
+      }}>
+        
+        <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+          
+          {/* Email */}
+          <div style={{ display: "flex", flexDirection: "column", gap: "8px", textAlign: "left" }}>
+            <label style={{ fontSize: "14px", fontWeight: "700", color: "#211d27" }}>Email</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
+              placeholder="admin@mail.ru"
               required
+              style={{
+                padding: "12px 15px",
+                borderRadius: "10px",
+                border: "1px solid #e0d4f5",
+                fontSize: "15px",
+                outline: "none",
+                background: "#f9f9f9",
+                color: "#211d27"
+              }}
             />
-          </label>
-          <label>
-            Пароль
+          </div>
+
+          {/* Пароль */}
+          <div style={{ display: "flex", flexDirection: "column", gap: "8px", textAlign: "left" }}>
+            <label style={{ fontSize: "14px", fontWeight: "700", color: "#211d27" }}>Пароль</label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••"
               required
+              style={{
+                padding: "12px 15px",
+                borderRadius: "10px",
+                border: "1px solid #e0d4f5",
+                fontSize: "15px",
+                outline: "none",
+                background: "#f9f9f9",
+                color: "#211d27"
+              }}
             />
-          </label>
+          </div>
 
-          {error && <p className="form-error">{error}</p>}
+          {error && <p style={{ color: "#cc0000", margin: 0, fontSize: "14px", fontWeight: "700", textAlign: "center" }}>{error}</p>}
 
-          <button className="add-button auth-submit" type="submit" disabled={isLoading}>
+          {/* Кнопка Войти */}
+          <button 
+            type="submit" 
+            disabled={isLoading}
+            style={{
+              width: "100%",
+              background: "#211d27",
+              color: "#ffffff",
+              border: "none",
+              borderRadius: "10px",
+              padding: "14px",
+              fontSize: "16px",
+              fontWeight: "800",
+              cursor: isLoading ? "not-allowed" : "pointer",
+              opacity: isLoading ? 0.7 : 1,
+              transition: "background 0.2s",
+              marginTop: "10px"
+            }}
+            onMouseOver={(e) => !isLoading && (e.currentTarget.style.background = "#8055c7")}
+            onMouseOut={(e) => !isLoading && (e.currentTarget.style.background = "#211d27")}
+          >
             {isLoading ? "Входим..." : "Войти"}
           </button>
+
         </form>
 
-        <p className="auth-footer">
-          Нет аккаунта? <Link to="/register">Зарегистрироваться</Link>
+        {/* Ссылка на регистрацию */}
+        <p style={{ textAlign: "center", marginTop: "20px", fontSize: "14px", color: "#4a4552" }}>
+          Нет аккаунта? <Link to="/register" style={{ color: "#8055c7", fontWeight: "800", textDecoration: "underline" }}>Зарегистрироваться</Link>
         </p>
+
       </div>
     </main>
   );

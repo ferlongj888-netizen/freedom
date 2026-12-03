@@ -22,3 +22,6 @@ class OrderRead(BaseModel):
     total_price: float
     created_at: datetime
     items: list[OrderItemRead]
+    
+class OrderStatusUpdate(BaseModel):
+    status: OrderStatus

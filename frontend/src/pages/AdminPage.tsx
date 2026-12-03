@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { fetchProducts, createProduct, deleteProduct } from "../api/products";
-import { fetchAllOrders, type Order } from "../api/orders";
+import { fetchAllOrders, type Order, updateOrderStatus } from "../api/orders";
 import type { Product } from "../types/product";
 
 export default function AdminPage() {
@@ -198,13 +198,50 @@ export default function AdminPage() {
             ) : (
               orders.map((order) => (
                 <div key={order.id} style={{ background: "rgba(255,255,255,0.9)", borderRadius: "12px", padding: "20px", border: "1px solid #e0d4f5" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #ccc", paddingBottom: "10px", marginBottom: "15px" }}>
-                    <strong>Заказ #{order.id}</strong>
-                    <span>{new Date(order.created_at).toLocaleDateString("ru-RU")}</span>
-                    <strong style={{ color: "#8055c7" }}>{Number(order.total_price).toLocaleString("ru-RU")} ₽</strong>
+                  
+                  {/* ЗАГОЛОВОК ЗАКАЗА И ВЫБОР СТАТУСА */}
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid #ccc", paddingBottom: "15px", marginBottom: "15px" }}>
+                    <div>
+                      <strong style={{ fontSize: "18px", color: "#211d27" }}>Заказ #{order.id}</strong>
+                      <span style={{ marginLeft: "10px", color: "#77717e", fontSize: "14px" }}>
+                        {new Date(order.created_at).toLocaleDateString("ru-RU")}
+                      </span>
+                    </div>
+                    
+                    <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
+                      <strong style={{ color: "#8055c7", fontSize: "20px" }}>
+                        {Number(order.total_price).toLocaleString("ru-RU")} ₽
+                      </strong>
+                      
+                      <select 
+                        value={order.status} 
+                        onChange={async (e) => {
+                          const newStatus = e.target.value;
+                          await updateOrderStatus(order.id, newStatus);
+                          fetchAllOrders().then(setOrders);
+                        }}
+                        style={{
+                          padding: "8px 12px",
+                          borderRadius: "8px",
+                          border: "2px solid #8055c7",
+                          background: "#ffffff",
+                          color: "#211d27",
+                          fontWeight: "700",
+                          cursor: "pointer",
+                          outline: "none"
+                        }}
+                      >
+                        <option value="created">Оформлен</option>
+                        <option value="shipped">Отправлен</option>
+                        <option value="delivered">Доставлен</option>
+                        <option value="cancelled">Отменен</option>
+                      </select>
+                    </div>
                   </div>
+
+                  {/* СПИСОК ТОВАРОВ В ЗАКАЗЕ */}
                   {order.items.map((item) => (
-                    <div key={item.id} style={{ display: "flex", justifyContent: "space-between", fontSize: "14px", marginBottom: "5px" }}>
+                    <div key={item.id} style={{ display: "flex", justifyContent: "space-between", fontSize: "15px", marginBottom: "8px", color: "#4a4552" }}>
                       <span>{item.product_name} (Размер: {item.size})</span>
                       <span>{item.quantity} шт.</span>
                       <span>{Number(item.price_at_moment).toLocaleString("ru-RU")} ₽</span>

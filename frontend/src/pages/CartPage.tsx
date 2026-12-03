@@ -18,11 +18,70 @@ export default function CartPage() {
   if (!user) {
     return (
       <main className="page" style={{ paddingTop: "0" }}>
-        <div style={{ marginTop: "20px", textAlign: "center" }}>
-          <h1 style={{ color: "#211d27", textShadow: "0px 0px 20px rgba(255,255,255,1)", fontSize: "52px", margin: "0 0 20px 0" }}>Корзина</h1>
-          <p style={{ color: "#211d27", textShadow: "0px 0px 15px rgba(255,255,255,1)", fontSize: "22px", fontWeight: "700" }}>
-            Чтобы увидеть корзину, пожалуйста, <Link to="/login" style={{ color: "#8055c7", textDecoration: "underline" }}>войдите в аккаунт</Link>.
+        <div style={{ 
+          maxWidth: "1200px", 
+          margin: "40px auto 30px auto", 
+          textAlign: "center" 
+        }}>
+          <h1 
+            style={{ 
+              color: "#211d27", 
+              textShadow: `
+                -4px -4px 0 #ffffff,  
+                 4px -4px 0 #ffffff,
+                -4px  4px 0 #ffffff,
+                 4px  4px 0 #ffffff,
+                -4px  0px 0 #ffffff,
+                 4px  0px 0 #ffffff,
+                 0px -4px 0 #ffffff,
+                 0px  4px 0 #ffffff,
+                 0px  0px 20px rgba(255, 255, 255, 1),
+                 0px  0px 40px rgba(255, 255, 255, 1)
+              `,
+              fontSize: "52px", 
+              margin: 0,
+              fontFamily: "'Lilita One', cursive"
+            }}
+          >
+            Корзина
+          </h1>
+        </div>
+
+        <div style={{ 
+          maxWidth: "600px", 
+          margin: "0 auto", 
+          background: "#ffffff", 
+          borderRadius: "16px", 
+          border: "1px solid #e0d4f5", 
+          padding: "40px 30px",
+          textAlign: "center"
+        }}>
+          <p style={{ 
+            color: "#211d27", 
+            fontSize: "22px", 
+            fontWeight: "800",
+            margin: "0 0 20px 0"
+          }}>
+            Войдите в аккаунт
           </p>
+          <Link 
+            to="/login" 
+            style={{ 
+              display: "inline-block",
+              background: "#211d27",
+              color: "#ffffff",
+              padding: "14px 30px",
+              borderRadius: "10px",
+              fontSize: "16px",
+              fontWeight: "800",
+              textDecoration: "none",
+              transition: "background 0.2s"
+            }}
+            onMouseOver={(e) => (e.currentTarget.style.background = "#8055c7")}
+            onMouseOut={(e) => (e.currentTarget.style.background = "#211d27")}
+          >
+            Войти
+          </Link>
         </div>
       </main>
     );
