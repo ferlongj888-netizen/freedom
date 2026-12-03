@@ -13,3 +13,19 @@ export async function fetchProducts(filters?: ProductFilters): Promise<Product[]
   });
   return data;
 }
+
+// --- НОВЫЕ ФУНКЦИИ ДЛЯ АДМИНКИ ---
+
+export async function createProduct(product: Omit<Product, "id">): Promise<Product> {
+  const { data } = await api.post<Product>("/products", product);
+  return data;
+}
+
+export async function deleteProduct(id: number): Promise<void> {
+  await api.delete(`/products/${id}`);
+}
+
+export async function updateProduct(id: number, product: Partial<Product>): Promise<Product> {
+  const { data } = await api.put<Product>(`/products/${id}`, product);
+  return data;
+}

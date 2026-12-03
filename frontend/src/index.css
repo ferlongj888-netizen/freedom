@@ -64,6 +64,11 @@
 
 body {
   margin: 0;
+  background-image: url('./assets/zastavka.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
 }
 
 h1,

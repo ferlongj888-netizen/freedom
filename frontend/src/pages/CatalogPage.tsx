@@ -42,20 +42,62 @@ export default function CatalogPage() {
     const size = selectedSizes[productId];
     if (!size) return;
 
+    // Вызываем добавление (не ждем завершения)
     addItem(productId, size);
+
+    // Сразу сбрасываем подсветку размера
+    setSelectedSizes((prev) => {
+      const newSizes = { ...prev };
+      delete newSizes[productId];
+      return newSizes;
+    });
   };
 
   return (
     <main className="page">
-      <div className="page-heading">
+      <div className="page-heading" style={{ justifyContent: "center", textAlign: "center", marginBottom: "40px" }}>
         <div>
-          <p className="eyebrow">Новая коллекция</p>
-          <h1>Одежда с характером</h1>
+          {/* Стили для "Новая коллекция" (черный с белым свечением) */}
+          <p 
+            style={{ 
+              color: "#211d27", 
+              textShadow: "0px 0px 15px rgba(255, 255, 255, 1), 0px 0px 30px rgba(255, 255, 255, 1)", 
+              marginBottom: "10px",
+              fontSize: "24px",
+              fontWeight: "800",
+              letterSpacing: "2px",
+              textTransform: "uppercase"
+            }}
+          >
+            Новая коллекция
+          </p>
+          
+          {/* Стили для "Одежда с характером" (черный с толстой белой обводкой) */}
+          <h1 
+            style={{ 
+              color: "#211d27", 
+              textShadow: `
+                -4px -4px 0 #ffffff,  
+                 4px -4px 0 #ffffff,
+                -4px  4px 0 #ffffff,
+                 4px  4px 0 #ffffff,
+                -4px  0px 0 #ffffff,
+                 4px  0px 0 #ffffff,
+                 0px -4px 0 #ffffff,
+                 0px  4px 0 #ffffff,
+                 0px  0px 20px rgba(255, 255, 255, 1),
+                 0px  0px 40px rgba(255, 255, 255, 1)
+              `,
+              fontSize: "52px",
+              margin: 0
+            }}
+          >
+            Одежда с характером
+          </h1>
         </div>
-        <p className="product-count">{products.length} товаров</p>
       </div>
 
-      {loading && <p style={{ textAlign: "center", marginTop: "50px" }}>Загрузка...</p>}
+      {loading && <p style={{ textAlign: "center", marginTop: "50px", color: "#fff" }}>Загрузка...</p>}
       {error && <p style={{ color: "red", textAlign: "center" }}>Ошибка: {error}</p>}
 
       {!loading && !error && (

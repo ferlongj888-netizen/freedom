@@ -1,7 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
-
-from app.core.security import get_current_user
+from app.core.security import get_current_user, get_current_admin
 from app.crud import order as order_crud
 from app.db.session import get_db
 from app.models.user import User
@@ -26,3 +25,10 @@ async def get_my_orders(
     current_user: User = Depends(get_current_user),
 ):
     return await order_crud.get_user_orders(db, current_user.id)
+
+@router.get("/admin/all", response_model=list[OrderRead])
+async def get_all_orders_admin(
+    db: AsyncSession = Depends(get_db),
+    current_admin: User = Depends(get_current_admin), # <-- вот тут проверка роли
+):
+    return await order_crud.get_all_orders(db)

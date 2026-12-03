@@ -28,4 +28,9 @@ class OrderItem(Base):
     price_at_moment: Mapped[float] = mapped_column(Numeric(10, 2), nullable=False)
 
     order: Mapped["Order"] = relationship(back_populates="items")
-    product: Mapped["Product | None"] = relationship(back_populates="order_items")
+    
+    # ДОБАВИЛИ lazy="selectin" СЮДА:
+    product: Mapped["Product | None"] = relationship(
+        back_populates="order_items", 
+        lazy="selectin"  # <-- Вот это исправит ошибку
+    )

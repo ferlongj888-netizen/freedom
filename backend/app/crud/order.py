@@ -63,3 +63,12 @@ async def get_user_orders(db: AsyncSession, user_id: int) -> list[Order]:
     )
     result = await db.execute(stmt)
     return list(result.scalars().all())
+
+async def get_all_orders(db: AsyncSession) -> list[Order]:
+    stmt = (
+        select(Order)
+        .order_by(Order.created_at.desc())
+        .options(selectinload(Order.items).selectinload(OrderItem.product))
+    )
+    result = await db.execute(stmt)
+    return list(result.scalars().all())

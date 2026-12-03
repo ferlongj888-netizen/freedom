@@ -1,0 +1,135 @@
+.profile-account-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 50px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Левое меню */
+.profile-account-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.profile-account-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 10px 0;
+  color: #211d27;
+  text-shadow: none;
+}
+
+.profile-account-link {
+  font-size: 15px;
+  font-weight: 600;
+  color: #4a4552;
+  text-decoration: none;
+  transition: color 0.2s;
+  text-shadow: none;
+}
+
+.profile-account-link:hover {
+  color: #8055c7;
+}
+
+.profile-account-link.active {
+  font-weight: 800;
+  color: #8055c7;
+}
+
+/* Правая часть */
+.profile-account-content {
+  background: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.profile-account-heading {
+  font-family: 'Nunito', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 20px 0;
+  color: #211d27;
+  text-shadow: none;
+}
+
+.profile-account-empty {
+  text-align: center;
+  padding: 40px 0;
+  color: #4a4552;
+}
+
+.profile-account-btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #8055c7;
+  color: #fff;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s;
+  text-shadow: none;
+}
+
+.profile-account-btn:hover {
+  background: #211d27;
+}
+
+/* Карточки заказов */
+.profile-account-orders {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.profile-account-order-card {
+  border: 1px solid #e0d4f5;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.profile-account-order-header {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #e0d4f5;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.profile-account-order-date {
+  margin-left: 10px;
+  color: #8d8793;
+  font-size: 14px;
+}
+
+.profile-account-order-status {
+  color: #8055c7;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.profile-account-order-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 15px;
+  color: #211d27;
+}
+
+.profile-account-order-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #e0d4f5;
+  font-weight: 700;
+  font-size: 16px;
+  color: #211d27;
+}

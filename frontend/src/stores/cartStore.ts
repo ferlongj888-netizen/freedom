@@ -20,35 +20,51 @@ export const useCartStore = create<CartState>((set, get) => ({
     try {
       const items = await fetchCart();
       set({ items, isLoading: false });
-    } catch {
+    } catch (error) {
+      console.error("Ошибка загрузки корзины:", error);
       set({ isLoading: false });
     }
   },
 
   addItem: async (productId, size) => {
     try {
-      const newItem = await apiAddToCart(productId, size);
-      const currentItems = get().items;
-      const existing = currentItems.find((i) => i.id === newItem.id);
+      // 1. Отправляем запрос на добавление
+      await apiAddToCart(productId, size);
       
-      if (existing) {
-        set({ items: currentItems.map((i) => i.id === newItem.id ? newItem : i) });
-      } else {
-        set({ items: [...currentItems, newItem] });
-      }
+      // 2. Принудительно перезапрашиваем корзину
+      const updatedItems = await fetchCart();
+      set({ items: updatedItems });
+      
     } catch (error) {
-      console.error("Ошибка добавления в корзину", error);
+      console.error("Ошибка добавления в корзину:", error);
+      // Если произошла ошибка, пробуем перезапросить корзину, чтобы синхронизироваться
+      try {
+        const updatedItems = await fetchCart();
+        set({ items: updatedItems });
+      } catch (e) {
+        console.error("Не удалось синхронизировать корзину:", e);
+      }
     }
   },
 
   removeItem: async (itemId) => {
-    await apiRemove(itemId);
-    set({ items: get().items.filter((i) => i.id !== itemId) });
+    try {
+      await apiRemove(itemId);
+      const updatedItems = await fetchCart();
+      set({ items: updatedItems });
+    } catch (error) {
+      console.error("Ошибка удаления из корзины:", error);
+    }
   },
 
   updateQuantity: async (itemId, quantity) => {
-    const updated = await apiUpdate(itemId, quantity);
-    set({ items: get().items.map((i) => i.id === itemId ? updated : i) });
+    try {
+      await apiUpdate(itemId, quantity);
+      const updatedItems = await fetchCart();
+      set({ items: updatedItems });
+    } catch (error) {
+      console.error("Ошибка обновления количества:", error);
+    }
   },
 
   clearLocalCart: () => set({ items: [] }),

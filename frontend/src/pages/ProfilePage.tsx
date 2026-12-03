@@ -3,10 +3,10 @@ import { Link, Navigate } from "react-router-dom";
 import { useAuthStore } from "../stores/authStore";
 import { useCartStore } from "../stores/cartStore";
 import { fetchOrders, type Order } from "../api/orders";
+import "./ProfilePage.css"; 
 
 export default function ProfilePage() {
   const user = useAuthStore((state) => state.user);
-  const logout = useAuthStore((state) => state.logout);
   const fetchMyCart = useCartStore((state) => state.fetchMyCart);
   
   const [orders, setOrders] = useState<Order[]>([]);
@@ -22,64 +22,74 @@ export default function ProfilePage() {
     }
   }, [user, fetchMyCart]);
 
-  if (!user) {
-    return <Navigate to="/login" replace />;
-  }
+  if (!user) return <Navigate to="/login" replace />;
 
   return (
     <main className="page">
-      <div className="page-heading" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <div>
-          <p className="eyebrow">Личный кабинет</p>
-          <h1>Привет, {user.name}!</h1>
-          <p className="profile-email" style={{ color: "#77717e", marginTop: "5px" }}>{user.email}</p>
-        </div>
-        <button type="button" className="reset-button" onClick={logout} style={{ width: "auto", margin: 0 }}>
-          Выйти
-        </button>
-      </div>
+      <div className="profile-account-layout">
+        
+        {/* ЛЕВОЕ МЕНЮ */}
+        <aside className="profile-account-sidebar">
+          <h2 className="profile-account-title">Профиль</h2>
+          <Link to="/profile" className="profile-account-link active">Мои заказы {orders.length > 0 && `(${orders.length})`}</Link>
+          <Link to="/profile" className="profile-account-link">Возвраты</Link>
+          <Link to="/profile" className="profile-account-link">Отзывы и вопросы</Link>
+          <Link to="/profile" className="profile-account-link">Промокоды</Link>
+          <Link to="/profile" className="profile-account-link">Мои данные</Link>
+          <Link to="/profile" className="profile-account-link">Способы оплаты</Link>
+          <Link to="/profile" className="profile-account-link">Чат с поддержкой</Link>
+          <Link to="/profile" className="profile-account-link">Выйти</Link>
+        </aside>
 
-      <h2 style={{ marginTop: "40px", marginBottom: "20px", fontFamily: "'Lilita One', cursive", fontWeight: 400, fontSize: "32px" }}>
-        Мои заказы
-      </h2>
+        {/* ПРАВАЯ ЧАСТЬ (Сами заказы) */}
+        <section className="profile-account-content">
+          <h1 className="profile-account-heading">Заказы {orders.length > 0 && `(${orders.length})`}</h1>
 
-      {loading && <p>Загрузка заказов...</p>}
-      
-      {!loading && orders.length === 0 && (
-        <p>У вас пока нет заказов. <Link to="/" style={{ color: "#8055c7", fontWeight: "bold" }}>Перейти в каталог</Link></p>
-      )}
-
-      <div className="orders-list">
-        {orders.map((order) => (
-          <div key={order.id} className="order-card">
-            <div className="order-header">
-              <div>
-                <strong>Заказ #{order.id}</strong>
-                <span className="order-date" style={{ marginLeft: "15px", color: "#77717e", fontSize: "14px" }}>
-                  {new Date(order.created_at).toLocaleDateString("ru-RU")}
-                </span>
-              </div>
-              <span className={`order-status status-${order.status}`}>
-                {order.status === "created" ? "Оформлен" : order.status}
-              </span>
+          {loading && <p>Загрузка...</p>}
+          
+          {!loading && orders.length === 0 && (
+            <div className="profile-account-empty">
+              <p>У вас пока нет заказов.</p>
+              <Link to="/" className="profile-account-btn">Перейти в каталог</Link>
             </div>
-            
-            <div className="order-items" style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: "15px" }}>
-              {order.items.map((item) => (
-                <div key={item.id} className="order-item-row" style={{ display: "flex", justifyContent: "space-between", fontSize: "15px" }}>
-                  <span>{item.product_name} (Размер: {item.size})</span>
-                  <span>{item.quantity} шт.</span>
-                  <span>{Number(item.price_at_moment).toLocaleString("ru-RU")} ₽</span>
+          )}
+
+          {!loading && orders.length > 0 && (
+            <div className="profile-account-orders">
+              {orders.map((order) => (
+                <div key={order.id} className="profile-account-order-card">
+                  <div className="profile-account-order-header">
+                    <div>
+                      <strong>Заказ #{order.id}</strong>
+                      <span className="profile-account-order-date">
+                        {new Date(order.created_at).toLocaleDateString("ru-RU")}
+                      </span>
+                    </div>
+                    <span className="profile-account-order-status">
+                      {order.status === "created" ? "Оформлен" : order.status}
+                    </span>
+                  </div>
+                  
+                  <div className="profile-account-order-items">
+                    {order.items.map((item) => (
+                      <div key={item.id} className="profile-account-order-item">
+                        <span>{item.product_name} (Размер: {item.size})</span>
+                        <span>{item.quantity} шт.</span>
+                        <span>{Number(item.price_at_moment).toLocaleString("ru-RU")} ₽</span>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  <div className="profile-account-order-footer">
+                    <span>Итого:</span>
+                    <strong>{Number(order.total_price).toLocaleString("ru-RU")} ₽</strong>
+                  </div>
                 </div>
               ))}
             </div>
-            
-            <div className="order-footer" style={{ display: "flex", justifyContent: "flex-end", gap: "15px", marginTop: "15px", paddingTop: "15px", borderTop: "1px dashed #e6e1eb", fontSize: "18px" }}>
-              <span>Итого:</span>
-              <strong>{Number(order.total_price).toLocaleString("ru-RU")} ₽</strong>
-            </div>
-          </div>
-        ))}
+          )}
+        </section>
+
       </div>
     </main>
   );

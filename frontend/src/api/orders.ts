@@ -26,3 +26,8 @@ export async function fetchOrders(): Promise<Order[]> {
   const { data } = await api.get<Order[]>("/orders");
   return data;
 }
+
+export async function fetchAllOrders(): Promise<Order[]> {
+  const { data } = await api.get<Order[]>("/orders/admin/all");
+  return data;
+}
