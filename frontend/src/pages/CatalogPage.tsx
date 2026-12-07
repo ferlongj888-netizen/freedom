@@ -31,16 +31,9 @@ export default function CatalogPage() {
     let cancelled = false;
     setLoading(true);
 
-    let fetchPromise;
-    if (categoryId === "1") {
-      fetchPromise = fetchProducts({});
-    } else {
-      fetchPromise = fetchProducts({ 
-        category_id: categoryId ? Number(categoryId) : undefined 
-      });
-    }
-
-    fetchPromise
+    fetchProducts({ 
+      category_id: categoryId || undefined 
+    })
       .then((data) => {
         if (!cancelled) setProducts(data);
       })

@@ -15,7 +15,6 @@ export default function HomePage() {
       position: "relative"
     }}>
       
-      {/* Заголовок с белым свечением */}
       <h1 
         style={{ 
           color: "#211d27", 
@@ -40,7 +39,6 @@ export default function HomePage() {
         Добро пожаловать во FREEDOM
       </h1>
 
-      {/* Контейнер для видео */}
       <div style={{ 
         width: "100%", 
         maxWidth: "300px", 
@@ -68,7 +66,6 @@ export default function HomePage() {
         </video>
       </div>
 
-      {/* Кнопка "Перейти в каталог" */}
       <Link 
         to="/catalog" 
         style={{
@@ -96,7 +93,6 @@ export default function HomePage() {
         Перейти в каталог
       </Link>
 
-      {/* ФУТЕР (СПРАВА ВНИЗУ, БЕЛЫЙ ТЕКСТ С ФИОЛЕТОВОЙ ОБВОДКОЙ) */}
       <footer style={{
         position: "absolute",
         bottom: "5px",
@@ -112,8 +108,8 @@ export default function HomePage() {
           -0px  2px 0 #290663,
           2px  2px 0 #2f0978,
            0px  0px 10px rgba(44, 7, 105, 0.8)
-        `, // Фиолетовая обводка
-        fontWeight: "400" // Жирный шрифт
+        `, 
+        fontWeight: "400" 
       }}>
         <p style={{ fontSize: "16px", margin: 0 }}>
           © 2026 Брендовый магазин FREEDOM. Все права защищены.
@@ -122,7 +118,6 @@ export default function HomePage() {
           Контакты: +7 (920) 891-08-88, г. Калуга, ул. Суворова, д. 21А
         </p>
 
-        {/* Иконки соцсетей */}
         <div style={{ display: "flex", justifyContent: "flex-end", gap: "15px", marginTop: "5px" }}>
           <a href="https://vk.com" target="_blank" rel="noopener noreferrer" style={{ color: "#2f37d9", fontSize: "22px", transition: "color 0.2s", textShadow: "none" }} onMouseOver={(e) => (e.currentTarget.style.color = "#8055c7")} onMouseOut={(e) => (e.currentTarget.style.color = "#ffffff")}>
             <FontAwesomeIcon icon={faVk} />

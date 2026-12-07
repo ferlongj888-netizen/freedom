@@ -16,7 +16,7 @@ async def list_products(
     min_price: Decimal | None = None,
     max_price: Decimal | None = None,
     search: str | None = None,
-    category_id: int | None = None,
+    category_ids: list[int] | None = None,
     skip: int = 0,
     limit: int = 100,
 ) -> list[Product]:
@@ -36,13 +36,12 @@ async def list_products(
             | (Product.description.ilike(pattern))
             | (Product.style.ilike(pattern))
         )
-    if category_id is not None:
-        stmt = stmt.where(Product.category_id == category_id)
+    if category_ids is not None:
+        stmt = stmt.where(Product.category_id.in_(category_ids))
 
     stmt = stmt.order_by(Product.id).offset(skip).limit(limit)
     result = await db.execute(stmt)
     return list(result.scalars().all())
-
 
 async def create_product(db: AsyncSession, data: ProductCreate) -> Product:
     product = Product(**data.model_dump())
@@ -50,7 +49,6 @@ async def create_product(db: AsyncSession, data: ProductCreate) -> Product:
     await db.commit()
     await db.refresh(product)
     return product
-
 
 async def update_product(
     db: AsyncSession, product: Product, data: ProductUpdate
@@ -60,7 +58,6 @@ async def update_product(
     await db.commit()
     await db.refresh(product)
     return product
-
 
 async def delete_product(db: AsyncSession, product: Product) -> None:
     await db.delete(product)

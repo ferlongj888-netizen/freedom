@@ -165,7 +165,7 @@ function App() {
       </header>
 
       <nav className="category-nav">
-        <Link to="/catalog?category=1" className={currentCategory === "1" ? "active" : ""}>Одежда</Link>
+        <Link to="/catalog?category=4,5" className={currentCategory === "4,5" ? "active" : ""}>Одежда</Link>
         <Link to="/catalog?category=2" className={currentCategory === "2" ? "active" : ""}>Обувь</Link>
         <Link to="/catalog?category=3" className={currentCategory === "3" ? "active" : ""}>Аксессуары</Link>
       </nav>
