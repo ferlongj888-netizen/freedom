@@ -1,5 +1,6 @@
 from pydantic import BaseModel, ConfigDict, Field
-from app.schemas.product import ProductRead
+from app.schemas.product import ProductRead, ProductImageRead
+from typing import Optional
 
 class CartItemCreate(BaseModel):
     product_id: int
@@ -17,3 +18,5 @@ class CartItemRead(BaseModel):
     size: str
     quantity: int
     product: ProductRead
+    image_url: Optional[str] = None
+    images: list[ProductImageRead] = []

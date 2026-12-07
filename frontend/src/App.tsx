@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from "react";
-import { Link, Route, Routes, useNavigate } from "react-router-dom";
+import { Link, Route, Routes, useNavigate, useLocation } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { 
   faMagnifyingGlass, 
@@ -7,9 +7,11 @@ import {
   faFaceSmile, 
   faHeart, 
   faGear,
-  faRightFromBracket
+  faRightFromBracket,
+  faHouse
 } from "@fortawesome/free-solid-svg-icons";
 
+import HomePage from "./pages/HomePage"; 
 import CatalogPage from "./pages/CatalogPage";
 import CartPage from "./pages/CartPage";
 import LoginPage from "./pages/LoginPage";
@@ -17,10 +19,12 @@ import RegisterPage from "./pages/RegisterPage";
 import FavoritesPage from "./pages/FavoritesPage";
 import SearchPage from "./pages/SearchPage";
 import AdminPage from "./pages/AdminPage"; 
+import ProfilePage from "./pages/ProfilePage"; 
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import { useAuthStore } from "./stores/authStore";
 import { useCartStore } from "./stores/cartStore";
+import { useFavoriteStore } from "./stores/favoriteStore";
 import "./App.css";
 
 function App() {
@@ -28,20 +32,23 @@ function App() {
   const logout = useAuthStore((state) => state.logout);
   const cartItems = useCartStore((state) => state.items);
   const fetchMyCart = useCartStore((state) => state.fetchMyCart);
+  const fetchMyFavorites = useFavoriteStore((state) => state.fetchMyFavorites);
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
-  
-  // Ссылка на контейнер меню
   const profileRef = useRef<HTMLDivElement>(null);
+
+  const queryParams = new URLSearchParams(location.search);
+  const currentCategory = queryParams.get("category");
 
   useEffect(() => {
     if (user) {
       fetchMyCart();
+      fetchMyFavorites();
     }
-  }, [user, fetchMyCart]);
+  }, [user, fetchMyCart, fetchMyFavorites]);
 
-  // Закрытие меню при клике вне его
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (profileRef.current && !profileRef.current.contains(event.target as Node)) {
@@ -72,9 +79,22 @@ function App() {
           <p className="logo-subtitle">онлайн-магазин брендовой одежды</p>
           <div className="header-meta">
             <span className="location-text">Калуга</span>
+            
             <div className="audience-switch">
-              <span className="active">Взрослые</span>
-              <span>Дети</span>
+              <Link 
+                to="/catalog?category=4" 
+                className={currentCategory === "4" ? "active" : ""}
+                style={{ textDecoration: "none" }}
+              >
+                Взрослые
+              </Link>
+              <Link 
+                to="/catalog?category=5" 
+                className={currentCategory === "5" ? "active" : ""}
+                style={{ textDecoration: "none" }}
+              >
+                Дети
+              </Link>
             </div>
           </div>
         </div>
@@ -118,13 +138,17 @@ function App() {
                     </div>
                     <hr className="dropdown-divider" />
                     
-                    <Link to="/" className="dropdown-item" onClick={() => setIsProfileMenuOpen(false)}>Мои заказы</Link>
-                    <Link to="/" className="dropdown-item" onClick={() => setIsProfileMenuOpen(false)}>Промокоды</Link>
-                    <Link to="/" className="dropdown-item" onClick={() => setIsProfileMenuOpen(false)}>Возвраты</Link>
-                    <Link to="/" className="dropdown-item" onClick={() => setIsProfileMenuOpen(false)}>Отзывы и вопросы</Link>
-                    <Link to="/" className="dropdown-item" onClick={() => setIsProfileMenuOpen(false)}>Мои данные</Link>
-                    <Link to="/" className="dropdown-item" onClick={() => setIsProfileMenuOpen(false)}>Способы оплаты</Link>
-                    <Link to="/" className="dropdown-item" onClick={() => setIsProfileMenuOpen(false)}>Чат с поддержкой</Link>
+                    <Link to="/" className="dropdown-item" onClick={() => setIsProfileMenuOpen(false)}>
+                      <FontAwesomeIcon icon={faHouse} style={{ marginRight: "10px", color: "#8055c7" }} /> На главную
+                    </Link>
+                    
+                    <Link to="/profile" className="dropdown-item" onClick={() => setIsProfileMenuOpen(false)}>Мои заказы</Link>
+                    <Link to="/profile" className="dropdown-item" onClick={() => setIsProfileMenuOpen(false)}>Промокоды</Link>
+                    <Link to="/profile" className="dropdown-item" onClick={() => setIsProfileMenuOpen(false)}>Возвраты</Link>
+                    <Link to="/profile" className="dropdown-item" onClick={() => setIsProfileMenuOpen(false)}>Отзывы и вопросы</Link>
+                    <Link to="/profile" className="dropdown-item" onClick={() => setIsProfileMenuOpen(false)}>Мои данные</Link>
+                    <Link to="/profile" className="dropdown-item" onClick={() => setIsProfileMenuOpen(false)}>Способы оплаты</Link>
+                    <Link to="/profile" className="dropdown-item" onClick={() => setIsProfileMenuOpen(false)}>Чат с поддержкой</Link>
                     
                     <hr className="dropdown-divider" />
                     <button onClick={handleLogout} className="dropdown-item logout-item">
@@ -141,18 +165,20 @@ function App() {
       </header>
 
       <nav className="category-nav">
-        <Link to="/">Одежда</Link>
-        <Link to="/">Обувь</Link>
-        <Link to="/">Аксессуары</Link>
+        <Link to="/catalog?category=1" className={currentCategory === "1" ? "active" : ""}>Одежда</Link>
+        <Link to="/catalog?category=2" className={currentCategory === "2" ? "active" : ""}>Обувь</Link>
+        <Link to="/catalog?category=3" className={currentCategory === "3" ? "active" : ""}>Аксессуары</Link>
       </nav>
 
       <Routes>
-        <Route path="/" element={<CatalogPage />} />
+        <Route path="/" element={<HomePage />} />
+        <Route path="/catalog" element={<CatalogPage />} />
         <Route path="/cart" element={<CartPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/favorites" element={<FavoritesPage />} />
         <Route path="/search" element={<SearchPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
         
         <Route 
           path="/admin" 
@@ -163,7 +189,7 @@ function App() {
           } 
         />
         
-        <Route path="*" element={<CatalogPage />} />
+        <Route path="*" element={<HomePage />} />
       </Routes>
     </>
   );

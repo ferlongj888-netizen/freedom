@@ -1,15 +1,14 @@
-from decimal import Decimal
-
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-
+from sqlalchemy.orm import selectinload 
 from app.models.product import Product
 from app.schemas.product import ProductCreate, ProductUpdate
-
+from decimal import Decimal
 
 async def get_product(db: AsyncSession, product_id: int) -> Product | None:
-    return await db.get(Product, product_id)
-
+    stmt = select(Product).where(Product.id == product_id).options(selectinload(Product.images))
+    result = await db.execute(stmt)
+    return result.scalars().first()
 
 async def list_products(
     db: AsyncSession,
@@ -17,10 +16,11 @@ async def list_products(
     min_price: Decimal | None = None,
     max_price: Decimal | None = None,
     search: str | None = None,
+    category_id: int | None = None,
     skip: int = 0,
     limit: int = 100,
 ) -> list[Product]:
-    stmt = select(Product)
+    stmt = select(Product).options(selectinload(Product.images)) 
 
     if brand:
         stmt = stmt.where(Product.brand == brand)
@@ -36,6 +36,8 @@ async def list_products(
             | (Product.description.ilike(pattern))
             | (Product.style.ilike(pattern))
         )
+    if category_id is not None:
+        stmt = stmt.where(Product.category_id == category_id)
 
     stmt = stmt.order_by(Product.id).offset(skip).limit(limit)
     result = await db.execute(stmt)

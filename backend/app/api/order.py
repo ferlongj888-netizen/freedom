@@ -34,7 +34,7 @@ async def get_my_orders(
 @router.get("/admin/all", response_model=list[OrderRead])
 async def get_all_orders_admin(
     db: AsyncSession = Depends(get_db),
-    current_admin: User = Depends(get_current_admin), # <-- вот тут проверка роли
+    current_admin: User = Depends(get_current_admin),
 ):
     return await order_crud.get_all_orders(db)
 
@@ -52,7 +52,6 @@ async def change_order_status(
     order.status = data.status
     await db.commit()
     
-    # Возвращаем заказ со всеми товарами (чтобы фронтенд не ругался)
     stmt = (
         select(Order)
         .where(Order.id == order.id)

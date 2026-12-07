@@ -6,6 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 from app.models.enums import UserRole
+from app.models.favorite import Favorite
 
 if TYPE_CHECKING:
     from app.models.cart_item import CartItem
@@ -37,3 +38,5 @@ class User(Base):
         back_populates="user",
         cascade="all, delete-orphan",
     )
+    
+    favorites: Mapped[list["Favorite"]] = relationship(back_populates="user", cascade="all, delete-orphan")

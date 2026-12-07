@@ -29,8 +29,7 @@ class OrderItem(Base):
 
     order: Mapped["Order"] = relationship(back_populates="items")
     
-    # ДОБАВИЛИ lazy="selectin" СЮДА:
     product: Mapped["Product | None"] = relationship(
         back_populates="order_items", 
-        lazy="selectin"  # <-- Вот это исправит ошибку
+        lazy="selectin" 
     )

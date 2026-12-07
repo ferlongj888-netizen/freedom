@@ -5,6 +5,7 @@ export type ProductFilters = {
   search?: string;
   brand?: string;
   max_price?: number;
+  category_id?: number;
 };
 
 export async function fetchProducts(filters?: ProductFilters): Promise<Product[]> {
@@ -13,8 +14,6 @@ export async function fetchProducts(filters?: ProductFilters): Promise<Product[]
   });
   return data;
 }
-
-// --- НОВЫЕ ФУНКЦИИ ДЛЯ АДМИНКИ ---
 
 export async function createProduct(product: Omit<Product, "id">): Promise<Product> {
   const { data } = await api.post<Product>("/products", product);

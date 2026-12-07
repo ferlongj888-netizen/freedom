@@ -1,8 +1,6 @@
 from decimal import Decimal
-
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
-
 from app.crud import product as product_crud
 from app.db.session import get_db
 from app.schemas.product import ProductCreate, ProductRead, ProductUpdate
@@ -16,6 +14,7 @@ async def list_products(
     min_price: Decimal | None = Query(default=None, ge=0),
     max_price: Decimal | None = Query(default=None, ge=0),
     search: str | None = None,
+    category_id: int | None = None,
     skip: int = Query(default=0, ge=0),
     limit: int = Query(default=100, ge=1, le=500),
     db: AsyncSession = Depends(get_db),
@@ -26,6 +25,7 @@ async def list_products(
         min_price=min_price,
         max_price=max_price,
         search=search,
+        category_id=category_id,
         skip=skip,
         limit=limit,
     )

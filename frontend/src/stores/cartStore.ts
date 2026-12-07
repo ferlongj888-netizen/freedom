@@ -28,16 +28,13 @@ export const useCartStore = create<CartState>((set, get) => ({
 
   addItem: async (productId, size) => {
     try {
-      // 1. Отправляем запрос на добавление
       await apiAddToCart(productId, size);
       
-      // 2. Принудительно перезапрашиваем корзину
       const updatedItems = await fetchCart();
       set({ items: updatedItems });
       
     } catch (error) {
       console.error("Ошибка добавления в корзину:", error);
-      // Если произошла ошибка, пробуем перезапросить корзину, чтобы синхронизироваться
       try {
         const updatedItems = await fetchCart();
         set({ items: updatedItems });

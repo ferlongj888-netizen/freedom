@@ -25,7 +25,6 @@ export default function LoginPage() {
   return (
     <main className="page" style={{ paddingTop: "20px" }}>
       
-      {/* ЗАГОЛОВОК "ВХОД" В СТИЛЕ КОРЗИНЫ */}
       <div style={{ 
         maxWidth: "1200px", 
         margin: "0 auto 30px auto", 
@@ -55,7 +54,6 @@ export default function LoginPage() {
         </h1>
       </div>
 
-      {/* БЕЛАЯ КАРТОЧКА С ФОРМОЙ */}
       <div style={{ 
         maxWidth: "450px", 
         margin: "0 auto", 
@@ -67,7 +65,6 @@ export default function LoginPage() {
         
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
           
-          {/* Email */}
           <div style={{ display: "flex", flexDirection: "column", gap: "8px", textAlign: "left" }}>
             <label style={{ fontSize: "14px", fontWeight: "700", color: "#211d27" }}>Email</label>
             <input
@@ -88,7 +85,6 @@ export default function LoginPage() {
             />
           </div>
 
-          {/* Пароль */}
           <div style={{ display: "flex", flexDirection: "column", gap: "8px", textAlign: "left" }}>
             <label style={{ fontSize: "14px", fontWeight: "700", color: "#211d27" }}>Пароль</label>
             <input
@@ -111,7 +107,6 @@ export default function LoginPage() {
 
           {error && <p style={{ color: "#cc0000", margin: 0, fontSize: "14px", fontWeight: "700", textAlign: "center" }}>{error}</p>}
 
-          {/* Кнопка Войти */}
           <button 
             type="submit" 
             disabled={isLoading}
@@ -137,7 +132,6 @@ export default function LoginPage() {
 
         </form>
 
-        {/* Ссылка на регистрацию */}
         <p style={{ textAlign: "center", marginTop: "20px", fontSize: "14px", color: "#4a4552" }}>
           Нет аккаунта? <Link to="/register" style={{ color: "#8055c7", fontWeight: "800", textDecoration: "underline" }}>Зарегистрироваться</Link>
         </p>
