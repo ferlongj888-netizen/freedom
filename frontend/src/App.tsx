@@ -8,7 +8,8 @@ import {
   faHeart, 
   faGear,
   faRightFromBracket,
-  faHouse
+  faHouse,
+  faArrowRightToBracket
 } from "@fortawesome/free-solid-svg-icons";
 
 import HomePage from "./pages/HomePage"; 
@@ -66,7 +67,7 @@ function App() {
   const handleLogout = () => {
     logout();
     setIsProfileMenuOpen(false);
-    navigate("/");
+    window.location.href = "/"; 
   };
 
   return (
@@ -158,7 +159,9 @@ function App() {
                 )}
               </div>
             ) : (
-              <Link to="/login" className="login-link">Вход</Link>
+              <Link to="/login" className="icon-link" title="Вход">
+                <FontAwesomeIcon icon={faArrowRightToBracket} />
+              </Link>
             )}
           </div>
         </div>
@@ -172,13 +175,50 @@ function App() {
 
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/catalog" element={<CatalogPage />} />
-        <Route path="/cart" element={<CartPage />} />
+        
+        <Route 
+          path="/catalog" 
+          element={
+            <ProtectedRoute>
+              <CatalogPage />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/cart" 
+          element={
+            <ProtectedRoute>
+              <CartPage />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/favorites" 
+          element={
+            <ProtectedRoute>
+              <FavoritesPage />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/profile" 
+          element={
+            <ProtectedRoute>
+              <ProfilePage />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/search" 
+          element={
+            <ProtectedRoute>
+              <SearchPage />
+            </ProtectedRoute>
+          } 
+        />
+
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
-        <Route path="/favorites" element={<FavoritesPage />} />
-        <Route path="/search" element={<SearchPage />} />
-        <Route path="/profile" element={<ProfilePage />} />
         
         <Route 
           path="/admin" 
